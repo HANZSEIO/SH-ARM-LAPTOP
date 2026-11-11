@@ -1,0 +1,31 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="J9vbY6hBQYTUTOHmr6SZ">
+    <mxGraphModel dx="975" dy="580" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="P18nQTBLSGo7EfZw7Tl9-4" edge="1" parent="1" source="P18nQTBLSGo7EfZw7Tl9-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;curved=1;" target="P18nQTBLSGo7EfZw7Tl9-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="P18nQTBLSGo7EfZw7Tl9-5" edge="1" parent="1" source="P18nQTBLSGo7EfZw7Tl9-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;curved=1;" target="P18nQTBLSGo7EfZw7Tl9-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="P18nQTBLSGo7EfZw7Tl9-7" edge="1" parent="1" source="P18nQTBLSGo7EfZw7Tl9-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;curved=1;" target="P18nQTBLSGo7EfZw7Tl9-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="P18nQTBLSGo7EfZw7Tl9-1" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;" value="USBC_0" vertex="1">
+          <mxGeometry height="40" width="100" x="230" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="P18nQTBLSGo7EfZw7Tl9-2" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;" value="TS5A23157" vertex="1">
+          <mxGeometry height="40" width="100" x="490" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="P18nQTBLSGo7EfZw7Tl9-3" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;" value="FUSB302" vertex="1">
+          <mxGeometry height="40" width="100" x="490" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="P18nQTBLSGo7EfZw7Tl9-6" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;" value="SSTX/SSRX" vertex="1">
+          <mxGeometry height="40" width="100" x="490" y="620" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

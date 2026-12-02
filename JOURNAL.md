@@ -3,7 +3,7 @@ title: "SH-ARM LAPTOP"
 github: "https://github.com/HANZSEIO/SH-ARM-LAPTOP"
 description: "ARM LAPTOP WITH RK3588 CHIP (on v1 we are not using bare RK3588 but we use SoM like CM3588 from friendlyelec for MVP and signal integration) but we provide a lot of features like 4g modem and 2x PCIE 1x 2.o 1x 3.0 x4 \nand this project will provide 4 PCB which 1x main carrier board, 1x flexible board, 1x daughter board, 1x 3s 1p battery management board with 10000Mah/cell around 111Wh when 3s 1p.\n\nand this project use some OEM component from realme book prime like a keyboard, touchpad and display cable :)."
 created_at: "2026-12-01"
-total_time: "13h 18m"
+total_time: "18h 54m"
 ---
 
 # SH-ARM-LAPTOP — Project Journal
@@ -136,3 +136,48 @@ and maybe i struggle with BQ25713B schematic and i need learn more how this thin
 Timelapse: https://lapse.hackclub.com/timelapse/erGV1hgws4aA
 
 **Total time spent: 1h 6m**
+
+# December 2, 2026 (entry 4): November 12, I2C mapping
+<!-- fabricate:entry 4369 -->
+
+Hello long time no see yea hehe. in this session i just build a I2C mapping after updating design of system architecture of EC and now i use PIO (Programmable Input Output) for get 3 more i2c. but why i need 3 more i2c? because i need 2 i2c bus for 2 usb c pd controller fusb302Bmpx and this usb c pd controller can't use same i2c bus so i built more i2c bus with PIO than TI TCA9548ARGER for more better costs.
+
+and on this session i add 256Mbit/32MB NOR flash for save the DTB and my custom UEFI.
+
+and i think just for that on this session and maybe i a bit struggle with my intern project so yeah i need more time for this project and maybe this project will be finished on 28 Nov.
+
+There's the actual photo when i work.
+1. EC:
+![](https://fabricate.hackclub-assets.com/85c02283ea70c52df0ba50a57f136f42a79f4a77c595834507b2d69eb0d2b7e9/image-webp/image.webp)
+2. NOR FLASH:
+![](https://fabricate.hackclub-assets.com/96a8c22d0b9d3e69f77f17f250b647e811d3ee17d564c37101291b3793502e71/image-webp/w.webp)
+
+Timelapse: https://lapse.hackclub.com/timelapse/hEdJmUo5XDyZ
+Timelapse: https://lapse.hackclub.com/timelapse/O6YbkiLaBfEX
+
+**Total time spent: 2h 6m**
+
+# December 2, 2026 (entry 5): November 17 2026: component replacement and power rail audit
+<!-- fabricate:entry 4375 -->
+
+Hello longtime no see yea, because i have a lot of homework hehe.
+
+BTW on this session i started with remove the ch334 to ch335 and after that i started to layout the EC, KBC and the CH335 and yea just that. simple right?
+
+But why i remove the CH335? because ch335 have more documentation and open source project so i can see the other project i can copy hehe.
+
+and maybe you see the TPS564257DRLR ic next session i will remove that and move to a 2 buck converter with internal LDO so they can make my board more simple and i can add more feature with more space.
+
+oh yea if you want to see the system architecture you can see in the actual github repository so you can find resource of reference and etc.
+
+GALERY:
+![](https://fabricate.hackclub-assets.com/efd24c75ae044c0ebacc0ecf1b229f8ebf75c7679dd59ba45f5b05ebe41558f9/image-webp/Screenshot%202026-11-17%20at%2012.38.44.webp)
+![](https://fabricate.hackclub-assets.com/75f419ab7d2b39ea8c6cfc8b1f70024098109df1fb4d99fab93a90cefeb09c80/image-webp/Screenshot%202026-11-17%20at%2012.38.16.webp)
+![](https://fabricate.hackclub-assets.com/68427308a048741db74ccbf040c4b7cfd5d31a9f2063a64a46d5b9489dd1c9ef/image-webp/Screenshot%202026-11-17%20at%2012.37.44.webp)
+![](https://fabricate.hackclub-assets.com/864e9a4879b62155394008f2c59040d685aa64bd45d4d20d2db9996555d1fd82/image-webp/Screenshot%202026-11-17%20at%2011.10.29.webp)
+
+and maybe just that for today yea hehe.THX.....
+
+Timelapse: https://lapse.hackclub.com/timelapse/7ZCM6krSBUeE
+
+**Total time spent: 3h 30m**

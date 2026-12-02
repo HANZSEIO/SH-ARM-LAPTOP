@@ -1,3 +1,11 @@
+---
+title: "SH-ARM LAPTOP"
+github: "https://github.com/HANZSEIO/SH-ARM-LAPTOP"
+description: "ARM LAPTOP WITH RK3588 CHIP (on v1 we are not using bare RK3588 but we use SoM like CM3588 from friendlyelec for MVP and signal integration) but we provide a lot of features like 4g modem and 2x PCIE 1x 2.o 1x 3.0 x4 \nand this project will provide 4 PCB which 1x main carrier board, 1x flexible board, 1x daughter board, 1x 3s 1p battery management board with 10000Mah/cell around 111Wh when 3s 1p.\n\nand this project use some OEM component from realme book prime like a keyboard, touchpad and display cable :)."
+created_at: "2026-12-01"
+total_time: "13h 18m"
+---
+
 # SH-ARM-LAPTOP — Project Journal
 
 > **Date:** 22/9/2026  
@@ -16,3 +24,115 @@
 ---
 
 *Journal generated 22/9/2026.*
+
+# December 1, 2026: September 21, 2026: FOOTPRINT AND LIBRARY BUILD FOR CM3588
+<!-- fabricate:entry 4297 -->
+
+HELLO everyone i'm hanzs and at this time i build or make foot print for CM3588 BOARD with 4 BTB conn and a bit of BTB connector schematic for MAIN VDD and usbc 3.0:).
+
+NOTE:
+in this first entry i just build the library by my self and i will explain in another entry.
+
+CM3588 BTB foot print build:
+![](https://fabricate.hackclub-assets.com/6484e7a4e4b0a4fec63860e27cb5b02dc4738fb59ba343ab23efc30a1ec9c796/image-webp/Screenshot%202026-10-31%20174033.webp)
+
+![](https://fabricate.hackclub-assets.com/33766e6cf3f6aaa7597f528dcb1e4742c50a6a868dac0002a96bd5f2cc2309a5/image-webp/Screenshot%202026-10-31%20173946.webp)
+
+
+OH BTW i use a lot design reference already upload on github.
+
+UH if you ask me question about: why you upload the entry in 1 dec instead the actual time you work? because this project first registered in Fallen hackclub but after i meet with my friend we decided to move fabricate hackclub :).
+
+Timelapse: https://lapse.hackclub.com/timelapse/_QDJkmdAI9mg
+
+**Total time spent: 3h 30m**
+
+# December 1, 2026 (entry 2): September 23, 2026: POWER RAIL AND BTB SCHEMATIC
+<!-- fabricate:entry 4298 -->
+
+at this timelaps i build chematics for BTB connector Pin naming and power section in the power section i use 3 TPS564257 for VDD_3.3V, VDD_5V and VDD_3V3_PCIE. and LDO RT9193-18GB to convert VDD_3.3V to +1V8 for flash memory ic.
+
+btw i upload this entry in 1 dec so there's not actual day i work on it.
+
+uh i struggle when viewing a lot of schematic reference but for now nothing big problem so yeah thx god :).
+
+BTB pin naming (i use actual CM3588 nas kit for pin naming reference!).
+
+![](https://fabricate.hackclub-assets.com/65ea1445fb28ae21aa54fcf67a871b269d22ec47094a049f46e4ab7f772ec10b/image-webp/Screenshot%202026-10-31%20175018.webp)
+
+
+POWER rail schematic TPS564257 (i use actual TPS564257 schematic and already uploaded in my github repo!)
+![](https://fabricate.hackclub-assets.com/d9078cb6d619ed7ca0e7111ba8371d85d18aef73aa12b875bbc1d8bfee1ab6d9/image-webp/Screenshot%202026-10-31%20175039.webp)
+
+if you want ask some question you can mail me at: hanzse02@gmail.com
+
+Timelapse: https://lapse.hackclub.com/timelapse/3LC9-sZ0yjj_
+
+**Total time spent: 3h 36m**
+
+# December 2, 2026: October 4, 2026: IO schematic
+<!-- fabricate:entry 4360 -->
+
+Hello everyone on this slack journal i build or started again to edit SH-ARM LAPTOP MOTHERBOARD schematic and i think at this time i edit lot than before like a 2x usbc 3.0 (they can DP ALT mode), 1x HDMI OUT can support up to 8k60p, 1x HDMI MINI IN up to 4k60p, 1x sd card slot can use as a main internal storage after emmc, 1x PCIE e key support PCIE 2.0 and 1x PCIE m key support PCIE 3.0 4x
+i think just that for this time thx everyone for read TS :).
+
+SCHEMATIC: 
+
+1. PCIE 2.0 (Wifi Card slots)
+![](https://fabricate.hackclub-assets.com/96b29c972e182c2fea56b96336d4224f2d23ff6bc0c274eeb830cdca3df6759b/image-webp/Screenshot%202026-10-31%20182710.webp)
+
+2. PCIE 3.0 (m.2 ssd slots)
+![](https://fabricate.hackclub-assets.com/262ab9b9b90321949588edb367f5af114a506497cd022514d88283eb8b06d666/image-webp/Screenshot%202026-10-31%20182801.webp)
+
+3. HDMI OUT1 (upto 8k60p)
+![](https://fabricate.hackclub-assets.com/5dc7725979153258b0ef8cd7bbc5dd5227020bf3fad796d7e95f9e97c9c8b0d7/image-webp/Screenshot%202026-10-31%20183007.webp)
+
+4. USB C (USB c1 and 2 use same schematic but different pin naming and both of them can use as charging port with FUSB for cc1 and cc2 controller).
+![](https://fabricate.hackclub-assets.com/e591a59fae5e89e044df290625d8b2d93f187d4e8dc4f4c36bee0b8a19aa758c/image-webp/Screenshot%202026-10-31%20183247.webp)
+
+DISCLAIMER: i wrote this devlog in dec1 bu i record this lapse in october 4.
+
+Timelapse: https://lapse.hackclub.com/timelapse/nYxs0tsOvE9S
+
+**Total time spent: 3h 30m**
+
+# December 2, 2026 (entry 2): November 1, 2026: add component for HDMI RX, TX and SD card
+<!-- fabricate:entry 4361 -->
+
+added component for SD card and HDMI like a esd diode, transistor and other component like Resistor and capacitor for support component which I hadn't added before :).
+
+maybe i spent to much time on this session just for 3 schematic edited because i need to check and re check with the reference schematic from FriendlyELEC NAS Kit.
+
+and i think just that for these session, BTW i also forgot to record for the PCB Layout and positioning so maybe i'll explain in the next dev log with more detailed :).
+
+WHAT I CHANGED:
+1. SD card schematic:
+![](https://fabricate.hackclub-assets.com/f4496124ec6fc1b70ce1bb827218949787d2bd78387f482aa90cae08c1dae2fd/image-webp/Screenshot%202026-11-01%20233029.webp)
+2. HDMI RX1 schematic:
+![](https://fabricate.hackclub-assets.com/8236fcbfe69c5620e30ca75e08598f4c911866c6b60133f0b1e92a4a4d97310e/image-webp/Screenshot%202026-11-01%20232355.webp)
+3. HDMI TX schematic:
+![](https://fabricate.hackclub-assets.com/9a13646713cb91e34e691bf1e7f2e8ff9404df3260271508d6581046bd52d360/image-webp/Screenshot%202026-11-01%20232342.webp)
+DISCLAIMER: i wrote this devlog in dec1 bu i record this lapse in november 1.
+
+Timelapse: https://lapse.hackclub.com/timelapse/FzrXsPnotN8v
+
+**Total time spent: 1h 36m**
+
+# December 2, 2026 (entry 3): November 2, 2026: schematic for CHARGER section use BQ25713B
+<!-- fabricate:entry 4362 -->
+
+Hello! on this session i built schematic for CHARGER section use BQ25713B ic, why? because i use 3s which is 12.6V on full charge and BQ25713B CC/CV can support 2~4s battery and they can support VBUS up to PD3.0/2.0.
+
+maybe the schematic not finished yet but i still learn how this BQ25713B work perfectly :).
+
+There's Actual screen shoot i work:
+
+1. BQ25713B schematic:
+![](https://fabricate.hackclub-assets.com/e62a0edf3ca3dcead9305ff2436ea5e29b3a5931ed974678095cc95abef81ca3/image-webp/Screenshot%202026-11-03%20235446.webp)
+2. 10pin JST connector for Battery con:
+![](https://fabricate.hackclub-assets.com/bc90e0e6b7847151e612b550cd9ebb2f6dd2851483158a943ab5bd58395fd8cd/image-webp/Screenshot%202026-11-03%20235454.webp)
+and maybe i struggle with BQ25713B schematic and i need learn more how this thing work perfectly so i need more time haha.
+
+Timelapse: https://lapse.hackclub.com/timelapse/erGV1hgws4aA
+
+**Total time spent: 1h 6m**

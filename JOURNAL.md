@@ -3,7 +3,7 @@ title: "SH-ARM LAPTOP"
 github: "https://github.com/HANZSEIO/SH-ARM-LAPTOP"
 description: "ARM LAPTOP WITH RK3588 CHIP (on v1 we are not using bare RK3588 but we use SoM like CM3588 from friendlyelec for MVP and signal integration) but we provide a lot of features like 4g modem and 2x PCIE 1x 2.o 1x 3.0 x4 \nand this project will provide 4 PCB which 1x main carrier board, 1x flexible board, 1x daughter board, 1x 3s 1p battery management board with 10000Mah/cell around 111Wh when 3s 1p.\n\nand this project use some OEM component from realme book prime like a keyboard, touchpad and display cable :)."
 created_at: "2026-12-01"
-total_time: "18h 54m"
+total_time: "30h 42m"
 ---
 
 # SH-ARM-LAPTOP — Project Journal
@@ -154,8 +154,9 @@ There's the actual photo when i work.
 
 Timelapse: https://lapse.hackclub.com/timelapse/hEdJmUo5XDyZ
 Timelapse: https://lapse.hackclub.com/timelapse/O6YbkiLaBfEX
+Timelapse: https://lapse.hackclub.com/timelapse/uiPHHFwN_N2e
 
-**Total time spent: 2h 6m**
+**Total time spent: 5h**
 
 # December 2, 2026 (entry 5): November 17 2026: component replacement and power rail audit
 <!-- fabricate:entry 4375 -->
@@ -181,3 +182,44 @@ and maybe just that for today yea hehe.THX.....
 Timelapse: https://lapse.hackclub.com/timelapse/7ZCM6krSBUeE
 
 **Total time spent: 3h 30m**
+
+# December 2, 2026 (entry 6): November 23, 2026: POWER SECTION REV2
+<!-- fabricate:entry 4378 -->
+
+HELLO! on this journal 23 NOV, i make a new rev for a power section schematic and layout. and what's inside the rev2? the rev2 provide a more proper power rail ic using TPS51396ARJER, but why using TPS51396ARJER? because they can provide wide range input voltage and support up to 8A and there's more than enough for turning on the SH-ARM laptop normally and when full load.
+
+maybe before i using TPS51396ARJER i struggle to fill the power rail correctly so yeah after all of that i use TPS51396ARJER because a simple implementation and wide voltage support 5-25V.
+
+GALERY:
+![](https://fabricate.hackclub-assets.com/381d12b133d82972dd10affeb22a64d18257920322704350b44f5924d40203e7/image-png/Screenshot%202026-11-23%20at%2003.22.25.png)
+![](https://fabricate.hackclub-assets.com/fbaf1b61f8feccd05445d7a780ef467e399090f5f10a3c6e05358b26c719523f/image-png/Screenshot%202026-11-17%20at%2011.10.29.png)
+if you ask me why just 2 photo? because i forgot to make a dev log at that time. so hopefully you guys know the problem.
+
+i have intern project soo yeah i need more time to build this thing.!
+
+Timelapse: https://lapse.hackclub.com/timelapse/eaM6i9bTM0cO
+Timelapse: https://lapse.hackclub.com/timelapse/JUSI7q4K_j1b
+
+**Total time spent: 6h 30m**
+
+# December 3, 2026: November 23, 2026: RefCLK PCIE, USB MUX, and FSPI LAYOUT
+<!-- fabricate:entry 4527 -->
+
+Hello. on this devlog i build a layout for PCIE REFCLK PI6C557-05BLE, PCIE 3V3 VDD, USB MUX CH335F, and FSPI 32/64MB.
+
+i use FriendlyELEC schematic for REFCLCK PI6C557-05BLE but maybe i'll remove and put a better one for more quality. and i use TPS51396ARJER for main power rail SSD and Wifi Pcie, but why i use TPS51396ARJER? because this ic its same as main power rail so we can minimize extra component variable in boom.
+
+but maybe i struggle when placing the PCIE power rail for better EMC and better power quality for PCIE device.
+
+and here's the actual screenshot i work at.
+
+PCIE REF CLOCK:
+![](https://fabricate.hackclub-assets.com/48db181e1cafc3ae162150f8d05675fec9afbb16b87331af215554555654de63/image-png/Screenshot%202026-12-03%20at%2006.40.25.png)
+![](https://fabricate.hackclub-assets.com/815f801c4780f8c806049c2d502e8303e33f80758574cc905e3de8cc8a9805a4/image-png/Screenshot%202026-12-03%20at%2006.42.45.png)
+
+
+and i'm really sorry when my devlog just like this because i need to manage my other intern project so. yeah i'll make a better one devlog ASAP. :)
+
+Timelapse: https://lapse.hackclub.com/timelapse/GZmev9PfqoDp
+
+**Total time spent: 2h 24m**

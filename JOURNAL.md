@@ -3,7 +3,7 @@ title: "SH-ARM LAPTOP"
 github: "https://github.com/HANZSEIO/SH-ARM-LAPTOP"
 description: "ARM LAPTOP WITH RK3588 CHIP (on v1 we are not using bare RK3588 but we use SoM like CM3588 from friendlyelec for MVP and signal integration) but we provide a lot of features like 4g modem and 2x PCIE 1x 2.o 1x 3.0 x4 \nand this project will provide 4 PCB which 1x main carrier board, 1x flexible board, 1x daughter board, 1x 3s 1p battery management board with 10000Mah/cell around 111Wh when 3s 1p.\n\nand this project use some OEM component from realme book prime like a keyboard, touchpad and display cable :)."
 created_at: "2026-12-01"
-total_time: "30h 42m"
+total_time: "44h 18m"
 ---
 
 # SH-ARM-LAPTOP — Project Journal
@@ -223,3 +223,41 @@ and i'm really sorry when my devlog just like this because i need to manage my o
 Timelapse: https://lapse.hackclub.com/timelapse/GZmev9PfqoDp
 
 **Total time spent: 2h 24m**
+
+# December 5, 2026: November 28, 2026: SCHEMATIC AND POWER ROUTING SECTION
+<!-- fabricate:entry 4695 -->
+
+Hello. in this devlog i build scheatic and routing for power section and i'm not just updating the schematic but i update the usbc pd controller to fully usbc pd sink controller TPS25751SRSMR, but why i need to migrate fusb302bmpx to TPS25751SRSMR? because i need independent BTB (back to back) mosfet for blocking VBUS usbc 1 to VBUS usbc 2 controller and the other usefull feature its.. automaticly turned on when no battery so we can use the SH-ARM LAPTOP when the battery its die soo this thing is use full because when we use fusb302bmpx we need to manual negotiate first with mcu but when the battery is die they can't negotiate soo there's TPS25751SRSMR is usefull.
+
+and i'm update charger controller schematic BQ25713 i added the mosfet AON7544 for CHG ACN and VOUT to VSYS AND AON7409-MS for battery boost charger. i use BQ25713 schematic reference and i'll check again with multiple time because i need to find the crucial bug or bad schematic before i subbmit the design to fabricate QC team :).
+
+thre's the actual screen shoot when i work! BTW i write this devlog in dec 5 soo maybe late for devlog because i have alot task in hihscool.
+
+BQ25713 schematic:
+![](https://fabricate.hackclub-assets.com/5a6693fc4d2219fcc00320628479f5efe9d57a8e1eb7ad8f37255f101c87f4cf/image-png/image.png)
+TPS25751 schematic:
+![](https://fabricate.hackclub-assets.com/f87021a8b56355f61c8c36dd3af6c9f9dada7ab3fdee9d620304273bb54714f6/image-png/image.png)
+TPS25751 layout:
+![](https://fabricate.hackclub-assets.com/c43498353e76a7d7b7cffb24238dd220b7b07530faf2cb7a9a6f895c5c6da9a8/image-png/image.png)
+TPS25751 BOARD 3D:
+![](https://fabricate.hackclub-assets.com/cbac5f28b2279d91a9ac27169e256bc17f1128a0ac3a56ca1b29cee9f7a9f1e5/image-png/TOP.png)
+![](https://fabricate.hackclub-assets.com/b08ff3dc8fe32919a9bf0441c59b1208b7e0e823052f88e49d40d71f052467c3/image-png/SIDE.png)
+
+and just that maybe for this devlog! bye....
+
+Timelapse: https://lapse.hackclub.com/timelapse/bI6pNvI26p4K
+
+**Total time spent: 11h 18m**
+
+# December 7, 2026: December 2, 2026: EC & KBC MIGRATION RP2040 TO STM32F407VET
+<!-- fabricate:entry 4932 -->
+
+after i evaluate schematic and motherboard layout, i have a problem about space like yea i know the board size is 200x100 for 6 layer thats big right, but after i build a layout for Embedded controller and Keyboard Controller i see the major problem its a space we using 2 ic rp2040 for seperate function and different communication the ec using SPI and Keyboard use usb 2.0 that's a problem we need more resource for that so after i evaluate the schematic and layout i decide to use a single ic for both of them and.. yea after i seing alot of MCU and EC chip i decided to use STM32F407VET, but why i use  STM32F407VET? because they have a lot of GPIO we can use for 2 SPI, 3 I2c with SMBus support and more useable GPIO for Keyboard matrix.
+
+and maybe just that for this devlog.
+
+![](https://fabricate.hackclub-assets.com/7d0bfead58f3dfcc0666c7ab086708dccdf916934b675fdb8725331ec12186b7/image-png/SCH_Motherboard_3-EC_2026-12-07.png)
+
+Timelapse: https://lapse.hackclub.com/timelapse/E6dCrOztDCVN
+
+**Total time spent: 2h 18m**

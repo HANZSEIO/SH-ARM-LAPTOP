@@ -3,7 +3,7 @@ title: "SH-ARM LAPTOP"
 github: "https://github.com/HANZSEIO/SH-ARM-LAPTOP"
 description: "ARM LAPTOP WITH RK3588 CHIP (on v1 we are not using bare RK3588 but we use SoM like CM3588 from friendlyelec for MVP and signal integration) but we provide a lot of features like 4g modem and 2x PCIE 1x 2.o 1x 3.0 x4 \nand this project will provide 4 PCB which 1x main carrier board, 1x flexible board, 1x daughter board, 1x 3s 1p battery management board with 10000Mah/cell around 111Wh when 3s 1p.\n\nand this project use some OEM component from realme book prime like a keyboard, touchpad and display cable :)."
 created_at: "2026-12-01"
-total_time: "44h 18m"
+total_time: "55h 24m"
 ---
 
 # SH-ARM-LAPTOP — Project Journal
@@ -249,7 +249,7 @@ Timelapse: https://lapse.hackclub.com/timelapse/bI6pNvI26p4K
 
 **Total time spent: 11h 18m**
 
-# December 7, 2026: December 2, 2026: EC & KBC MIGRATION RP2040 TO STM32F407VET
+# December 7, 2026: December 1-3, 2026: EC & KBC MIGRATION RP2040 TO STM32F407
 <!-- fabricate:entry 4932 -->
 
 after i evaluate schematic and motherboard layout, i have a problem about space like yea i know the board size is 200x100 for 6 layer thats big right, but after i build a layout for Embedded controller and Keyboard Controller i see the major problem its a space we using 2 ic rp2040 for seperate function and different communication the ec using SPI and Keyboard use usb 2.0 that's a problem we need more resource for that so after i evaluate the schematic and layout i decide to use a single ic for both of them and.. yea after i seing alot of MCU and EC chip i decided to use STM32F407VET, but why i use  STM32F407VET? because they have a lot of GPIO we can use for 2 SPI, 3 I2c with SMBus support and more useable GPIO for Keyboard matrix.
@@ -259,5 +259,45 @@ and maybe just that for this devlog.
 ![](https://fabricate.hackclub-assets.com/7d0bfead58f3dfcc0666c7ab086708dccdf916934b675fdb8725331ec12186b7/image-png/SCH_Motherboard_3-EC_2026-12-07.png)
 
 Timelapse: https://lapse.hackclub.com/timelapse/E6dCrOztDCVN
+Timelapse: https://lapse.hackclub.com/timelapse/Pmic3wJgz8Mw
+Timelapse: https://lapse.hackclub.com/timelapse/PRN97i_5TrpK
 
-**Total time spent: 2h 18m**
+**Total time spent: 8h 18m**
+
+# December 12, 2026: DECEMBER 4-7, 2026: EC Virtual BTN and KB MUX pin mapping
+<!-- fabricate:entry 6022 -->
+
+hello, today just simple work and light:
+1. pin mapping for keyboard MUX (30 pin mux).
+2. Virtual button using 2n7002 fet.
+3. positioning and layouting ec component vcap and decoupling capacitor.
+
+just that! yeah hehe, i have exam at dec 9 so i need to prepare for exam :)
+
+here's actual screenshot:
+![](https://fabricate.hackclub-assets.com/bde3e3681659916b7dadd4fda22f6a85bb7d5732e377cc00dd36e959bb1600a4/image-png/SCH_Motherboard_4-EC_2026-12-12.png)
+![](https://fabricate.hackclub-assets.com/26c6d69e4863fa20aac68c8390d4b4d1916f9e38ccafd9d7e1e4321efc0d413c/image-png/image.png)
+
+okay just that!
+
+Timelapse: https://lapse.hackclub.com/timelapse/RWR29Cg7VBbs
+Timelapse: https://lapse.hackclub.com/timelapse/W5Kf3dltDkui
+
+**Total time spent: 3h 18m**
+
+# December 12, 2026 (entry 2): DECEMBER 9-11, 2026: 40p I-PEX eDP schematic
+<!-- fabricate:entry 6024 -->
+
+eDP I-PEX 40P schematic (fully DP lane) i'm not using touch screen so i use 4 lane eDP for more display resolution up to 4K 60Hz, you can use BOE NV140DRM-N61 2240×1400 native use I-PEX 40PIN 4 lane or BOE NV140WUM-N42 1080x1200 using 40PIN to 30PIN eDP I-PEX converter.
+
+i'm still struggle with the pin mapping so maybe when i found some problem or incompatible panel i'll make a revision for eDP schematic :).
+
+here's the actual screenshot:
+![](https://fabricate.hackclub-assets.com/6a0084b0a2478d3322e41afbbd2d38b4b02c8a164996d7b60211fb99ae3d0c1b/image-png/SCH_Motherboard_6-DISPLAY_2026-12-12.png)
+
+mail me for more information: hanzse02@gmail.com
+
+Timelapse: https://lapse.hackclub.com/timelapse/hVvHN7y0Dch0
+Timelapse: https://lapse.hackclub.com/timelapse/JAwc-xzJF86s
+
+**Total time spent: 1h 48m**
